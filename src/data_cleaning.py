@@ -20,23 +20,19 @@ def handle_missing_values(df, strategy='mean'):
     """Handle missing values in the DataFrame using the specified strategy."""
     import pandas as pd
     numeric_cols = df.select_dtypes(include=['number']).columns
-    for col in numeric_cols:
-        if strategy == 'mean':
-            df[col].fillna(df[col].mean(), inplace=True)
-        elif strategy == 'median':
-            df[col].fillna(df[col].median(), inplace=True)
-        elif strategy == 'mode':
-            df[col].fillna(df[col].mode()[0], inplace=True)
-    return df   
+    if strategy == 'mean':
+        df[numeric_cols] = df[numeric_cols].fillna(df[numeric_cols].mean())
+    elif strategy == 'median':
+        df[numeric_cols] = df[numeric_cols].fillna(df[numeric_cols].median())
+    elif strategy == 'drop':
+        df.dropna(subset=numeric_cols, inplace=True)
+    return df
 # Remove invalid rows
 #Do this because: Invalid data can skew results and should be removed for accurate analysis.
 def remove_invalid_rows(df):
     """Remove rows with invalid data (e.g., negative values in numeric columns)."""
-    import pandas as pd
     numeric_cols = df.select_dtypes(include=['number']).columns
-    for col in numeric_cols:
-        df = df[df[col] >= 0]
-    return df   
+    return df[(df[numeric_cols] >= 0).all(axis=1)]
 # complete data cleaning pipeline
 #Do this because: A complete pipeline ensures all necessary cleaning steps are applied in sequence.
 if __name__ == "__main__":

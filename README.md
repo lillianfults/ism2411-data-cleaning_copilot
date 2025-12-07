@@ -1,5 +1,5 @@
-Te code created in data_cleanin takes te sales_data_raw.csv file and cleans it into te sales_data_cleaned file
+The code created in data_cleaning takes the sales_data_raw.csv file and cleans it into the sales_data_cleaned file
 
 Run instructions
-1. Load in te src/data_cleanin.py file into a Pyton file
-2. Write pyton code to clean file into processed/sales_data_cleaned
+1. Load in the src/data_cleaning.py file into a Python file
+2. Write python code to clean file into processed/sales_data_cleaned
